@@ -1,0 +1,190 @@
+{
+    "adulto-masculino-roxa-Aberto": [
+        [
+            {
+                "id": "r0m0",
+                "teamA": {
+                    "id": 12,
+                    "name": "pedro",
+                    "team": "JRB"
+                },
+                "teamB": {
+                    "id": "9",
+                    "name": "douglas",
+                    "team": "JRB"
+                },
+                "winner": null
+            },
+            {
+                "id": "r0m1",
+                "teamA": {
+                    "id": 14,
+                    "name": "maria",
+                    "team": "JRB"
+                },
+                "teamB": {
+                    "id": "8",
+                    "name": "paulo",
+                    "team": "JRB"
+                },
+                "winner": null
+            },
+            {
+                "id": "r0m2",
+                "teamA": {
+                    "id": "5",
+                    "name": "vinicius",
+                    "team": "JRB"
+                },
+                "teamB": {
+                    "id": 16,
+                    "name": "gordao",
+                    "team": "JRB"
+                },
+                "winner": null
+            },
+            {
+                "id": "r0m3",
+                "teamA": {
+                    "id": "1",
+                    "name": "kauan",
+                    "team": "JRB"
+                },
+                "teamB": {
+                    "id": "4",
+                    "name": "eduardo",
+                    "team": "JRB"
+                },
+                "winner": null
+            },
+            {
+                "id": "r0m4",
+                "teamA": {
+                    "id": 13,
+                    "name": "pitter",
+                    "team": "JRB"
+                },
+                "teamB": {
+                    "id": "2",
+                    "name": "luan",
+                    "team": "JRB"
+                },
+                "winner": null
+            },
+            {
+                "id": "r0m5",
+                "teamA": {
+                    "id": "3",
+                    "name": "eduardo",
+                    "team": "JRB"
+                },
+                "teamB": {
+                    "id": "6",
+                    "name": "kazin",
+                    "team": "JRB"
+                },
+                "winner": null
+            }
+        ],
+        [
+            {
+                "id": "r1m0",
+                "teamA": null,
+                "teamB": null,
+                "winner": null
+            },
+            {
+                "id": "r1m1",
+                "teamA": null,
+                "teamB": null,
+                "winner": null
+            },
+            {
+                "id": "r1m2",
+                "teamA": null,
+                "teamB": null,
+                "winner": null
+            }
+        ],
+        [
+            {
+                "id": "r2m0",
+                "teamA": null,
+                "teamB": null,
+                "winner": null
+            },
+            {
+                "id": "r2m1",
+                "teamA": null,
+                "teamB": null,
+                "winner": null
+            }
+        ],
+        [
+            {
+                "id": "r3m0",
+                "teamA": null,
+                "teamB": null,
+                "winner": null
+            }
+        ]
+    ],
+    "infanto-juvenil-2-masculino-kids_yellow_orange_green-Aberto": [
+        [
+            {
+                "id": "r0m0",
+                "teamA": {
+                    "id": "7",
+                    "name": "lucas",
+                    "team": "bsb"
+                },
+                "teamB": {
+                    "id": 11,
+                    "name": "kevin",
+                    "team": "JRB"
+                },
+                "winner": {
+                    "id": "7",
+                    "name": "lucas",
+                    "team": "bsb"
+                }
+            }
+        ]
+    ],
+    "adulto-feminino-roxa-Aberto": [
+        [
+            {
+                "id": "r0m0",
+                "teamA": {
+                    "id": 15,
+                    "name": "duda",
+                    "team": "JRB"
+                },
+                "teamB": null,
+                "winner": {
+                    "id": 15,
+                    "name": "duda",
+                    "team": "JRB"
+                }
+            }
+        ]
+    ],
+    "adulto-masculino-branca-Aberto": [
+        [
+            {
+                "id": "r0m0",
+                "teamA": {
+                    "id": 10,
+                    "name": "kevin",
+                    "team": "JRB"
+                },
+                "teamB": null,
+                "winner": {
+                    "id": 10,
+                    "name": "kevin",
+                    "team": "JRB"
+                }
+            }
+        ]
+    ]
+}

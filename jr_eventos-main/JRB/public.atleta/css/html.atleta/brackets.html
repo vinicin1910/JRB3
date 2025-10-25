@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<title>Chaveamento — Jr Eventos Jiu-Jitsu</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+:root {
+  --vermelho: #c00000;
+  --preto: #111;
+  --texto: #222;
+  --cinza: #f4f4f4;
+  --border: #ddd;
+  --radius: 10px;
+  --shadow: 0 4px 15px rgba(0,0,0,0.08);
+  --winner-bg: #d4f0d6;
+  --winner-color: #1e7a1e;
+}
+
+/* ======== LAYOUT GERAL ======== */
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #fff;
+  color: var(--texto);
+}
+
+main {
+  max-width: 1200px;
+  margin: 1rem auto;
+  padding: 1rem;
+}
+
+/* ======== CABEÇALHO ======== */
+header {
+  background: var(--preto);
+  color: #fff;
+  border-bottom: 4px solid var(--vermelho);
+  padding: 10px 20px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+header .nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+header .brand {
+  font-size: 1.4rem;
+  font-weight: bold;
+}
+
+header .brand .muted {
+  color: #aaa;
+  font-size: 1rem;
+}
+
+header nav {
+  display: flex;
+  gap: 1rem;
+}
+
+header nav a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+header nav a:hover {
+  color: var(--vermelho);
+}
+
+/* ======== CHAVEAMENTO ======== */
+#brackets {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 1rem;
+}
+
+.fight-card {
+  background: var(--cinza);
+  box-shadow: var(--shadow);
+  border-radius: var(--radius);
+  padding: 10px;
+  margin: 8px;
+  text-align: center;
+  width: 180px;
+  min-width: 160px;
+}
+
+.team {
+  background: #fff;
+  margin: 4px 0;
+  padding: 6px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+}
+
+.winner {
+  background: var(--winner-bg);
+  color: var(--winner-color);
+  font-weight: bold;
+  padding: 5px;
+  border-radius: 4px;
+  margin-top: 6px;
+}
+
+.bracket-tree {
+  display: flex;
+  gap: 30px;
+  overflow-x: auto;
+  justify-content: flex-start;
+  flex-wrap: nowrap;
+}
+
+.bracket-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.category-title {
+  font-weight: bold;
+  margin-bottom: 10px;
+  font-size: 1.2rem;
+  text-align: center;
+  color: var(--vermelho);
+}
+
+/* ======== RESPONSIVIDADE ======== */
+@media (max-width: 900px) {
+  header .nav {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  header nav {
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+  }
+
+  header nav a {
+    margin: 5px 8px;
+  }
+
+  main {
+    padding: 0.5rem;
+  }
+
+  .fight-card {
+    width: 150px;
+    font-size: 0.9rem;
+  }
+
+  .category-title {
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  header .brand {
+    font-size: 1.1rem;
+    text-align: center;
+    width: 100%;
+  }
+
+  header nav {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .fight-card {
+    width: 140px;
+    padding: 8px;
+  }
+
+  .team {
+    font-size: 0.85rem;
+    padding: 4px;
+  }
+
+  .bracket-tree {
+    gap: 15px;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- ✅ Cabeçalho responsivo -->
+<header>
+  <div class="nav">
+    <div class="brand">Jr eventos Jiu-Jitsu <span class="muted">| Visualização</span></div>
+    <nav>
+      <a href="index.html">Início</a>
+      <a href="categories.html">Categorias</a>
+      <a href="brackets.html">Chaves</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div id="brackets"></div>
+</main>
+
+<script>
+async function fetchBracket() {
+  const res = await fetch('../../../admin,og/html/save_brackets.php');
+  return await res.json();
+}
+
+function getRoundName(roundIndex, totalRounds){
+  const roundFromEnd = totalRounds - roundIndex;
+  if(roundFromEnd===1) return 'Final';
+  if(roundFromEnd===2) return 'Semifinais';
+  if(roundFromEnd===3) return 'Quartas';
+  if(roundFromEnd===4) return 'Oitavas';
+  return `Round ${roundIndex+1}`;
+}
+
+function renderBracket(state){
+  const container = document.getElementById('brackets');
+  container.innerHTML = '';
+  Object.keys(state).forEach(catKey=>{
+    const rounds = state[catKey];
+    const catDiv = document.createElement('div');
+    const title = document.createElement('div');
+    title.className = 'category-title';
+    title.textContent = `Categoria: ${catKey}`;
+    const wrapper = document.createElement('div');
+    wrapper.className = 'bracket-tree';
+
+    rounds.forEach((round, roundIndex)=>{
+      const col = document.createElement('div');
+      col.className = 'bracket-column';
+      const roundTitle = document.createElement('h4');
+      roundTitle.textContent = getRoundName(roundIndex, rounds.length);
+      col.appendChild(roundTitle);
+
+      round.forEach(match=>{
+        const m = document.createElement('div');
+        m.className='fight-card';
+        const a = document.createElement('div');
+        a.className='team';
+        a.textContent=`${match.teamA?.name || '---'} (${match.teamA?.team || ''})`;
+        const b = document.createElement('div');
+        b.className='team';
+        b.textContent=`${match.teamB?.name || '---'} (${match.teamB?.team || ''})`;
+        const w = document.createElement('div');
+        w.className='winner';
+        w.textContent = match.winner ? `${match.winner.name} (${match.winner.team})` : '';
+        m.append(a,b,w);
+        col.appendChild(m);
+      });
+
+      wrapper.appendChild(col);
+    });
+
+    catDiv.append(title, wrapper);
+    container.appendChild(catDiv);
+  });
+}
+
+async function loadBracket() {
+  const state = await fetchBracket();
+  renderBracket(state);
+}
+
+// Atualização automática a cada 5 segundos
+loadBracket();
+setInterval(loadBracket, 5000);
+</script>
+
+</body>
+</html>

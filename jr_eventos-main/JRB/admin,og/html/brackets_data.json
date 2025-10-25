@@ -1,0 +1,76 @@
+{
+    "juvenil-feminino-azul-Aberto": [
+        [
+            {
+                "id": "r0m0",
+                "teamA": {
+                    "id": 3,
+                    "name": "maria",
+                    "team": "JRB"
+                },
+                "teamB": {
+                    "id": 4,
+                    "name": "julia",
+                    "team": "ofc"
+                },
+                "winner": null
+            }
+        ]
+    ],
+    "adulto-masculino-roxa-Aberto": [
+        [
+            {
+                "id": "r0m0",
+                "teamA": {
+                    "id": 2,
+                    "name": "kazin",
+                    "team": "ofc"
+                },
+                "teamB": {
+                    "id": 1,
+                    "name": "vinicius",
+                    "team": "JRB"
+                },
+                "winner": {
+                    "id": 2,
+                    "name": "kazin",
+                    "team": "ofc"
+                }
+            },
+            {
+                "id": "r0m1",
+                "teamA": {
+                    "id": 5,
+                    "name": "pedro",
+                    "team": "JRB"
+                },
+                "teamB": null,
+                "winner": {
+                    "id": 5,
+                    "name": "pedro",
+                    "team": "JRB"
+                }
+            }
+        ],
+        [
+            {
+                "id": "r1m0",
+                "teamA": {
+                    "id": 2,
+                    "name": "kazin",
+                    "team": "ofc"
+                },
+                "teamB": {
+                    "id": 5,
+                    "name": "pedro",
+                    "team": "JRB"
+                },
+                "winner": {
+                    "id": 2,
+                    "name": "kazin",
+                    "team": "ofc"
+                }
+            }
+        ]
+    ]
+}

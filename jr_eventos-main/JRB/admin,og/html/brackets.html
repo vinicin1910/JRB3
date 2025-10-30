@@ -98,7 +98,11 @@ select { width:100%; margin:6px 0; padding:6px; border-radius:6px; border:1px so
 <script>
 function shuffle(array){for(let i=array.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[array[i],array[j]]=[array[j],array[i]];}return array;}
 
-async function fetchAthletes(){ const res=await fetch('brackets_list.php'); return await res.json(); }
+// ✅ CORRIGIDO: Agora usa PHP em vez de Node.js
+async function fetchAthletes(){ 
+  const res = await fetch('brackets_list.php'); 
+  return await res.json(); 
+}
 
 function makeInitialRounds(athletes){
   const roundsByCategory={};
@@ -209,15 +213,20 @@ function renderBracket(state){
             const champion=winnerObj;
             const loser=(champion.id===match.teamA?.id)?match.teamB:match.teamA;
 
+            // ✅ CORRIGIDO: Usa PHP para salvar ranking
             const form1=new FormData();
-            form1.append('name',champion.name); form1.append('team',champion.team);
-            form1.append('category',catKey); form1.append('position','1º');
+            form1.append('name',champion.name); 
+            form1.append('team',champion.team);
+            form1.append('category',catKey); 
+            form1.append('position','1º');
             fetch('ranking_update.php',{method:'POST',body:form1});
 
             if(loser){
               const form2=new FormData();
-              form2.append('name',loser.name); form2.append('team',loser.team);
-              form2.append('category',catKey); form2.append('position','2º');
+              form2.append('name',loser.name); 
+              form2.append('team',loser.team);
+              form2.append('category',catKey); 
+              form2.append('position','2º');
               fetch('ranking_update.php',{method:'POST',body:form2});
             }
 
@@ -228,8 +237,10 @@ function renderBracket(state){
                   const perdedor=(sf.winner.id===sf.teamA.id)?sf.teamB:sf.teamA;
                   if(perdedor){
                     const form3=new FormData();
-                    form3.append('name',perdedor.name); form3.append('team',perdedor.team);
-                    form3.append('category',catKey); form3.append('position','3º');
+                    form3.append('name',perdedor.name); 
+                    form3.append('team',perdedor.team);
+                    form3.append('category',catKey); 
+                    form3.append('position','3º');
                     fetch('ranking_update.php',{method:'POST',body:form3});
                   }
                 }
@@ -255,9 +266,18 @@ function renderBracket(state){
   });
 }
 
+// ✅ CORRIGIDO: Usa PHP para salvar brackets
 async function saveBracket(state){
-  await fetch('save_brackets.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(state)});
-  await fetch('update_brackets_json.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(state)});
+  await fetch('save_brackets.php',{
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify(state)
+  });
+  await fetch('update_brackets_json.php',{
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify(state)
+  });
 }
 
 document.getElementById('generateBtn').addEventListener('click',async ()=>{
@@ -271,8 +291,16 @@ document.getElementById('generateBtn').addEventListener('click',async ()=>{
 document.getElementById('resetBtn').addEventListener('click',()=>{
   if(confirm("Deseja realmente resetar o chaveamento?")){
     document.getElementById('brackets').innerHTML='';
-    fetch('save_brackets.php',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});
-    fetch('update_brackets_json.php',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});
+    fetch('save_brackets.php',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:'{}'
+    });
+    fetch('update_brackets_json.php',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:'{}'
+    });
   }
 });
 

@@ -131,11 +131,10 @@
 <header>
   <div class="nav">
     <div class="brand">
-      <img src="https://ajptour.com/pictures/t/548712-uvt0/elton-rodrigues-marques.jpg" alt="Logo Jr eventos">
-      <span>Jr eventos  | Admin</span>
+      <span>Jr eventos | Admin</span>
     </div>
     <nav>
-      <a href="index.html">Dashboard</a>
+      <a href="index.html">Inicio</a>
       <a href="teams.html">Equipes</a>
       <a href="athletes.html">Atletas</a>
       <a href="brackets.html">Chaves</a>
@@ -162,86 +161,6 @@
     <a class="btn" href="brackets.html">Gerenciar chaves</a>
   </section>
 
-
-  <section class="card" style="text-align:center;">
-  <h2>Resetar Campeonato</h2>
-  <p>Remove atletas, chaves e lutas, mantendo as equipes cadastradas.</p>
-  <button id="resetBtn" class="btn reset-btn">Resetar Campeonato</button>
-</section>
-
-<script>
-  document.getElementById('resetBtn').addEventListener('click', async () => {
-    const confirmReset = confirm(
-      "⚠️ Tem certeza que deseja resetar o campeonato? Isso apagará todos os atletas, lutas e chaves, mantendo apenas as equipes!"
-    );
-
-    if (!confirmReset) return;
-
-    try {
-      const response = await fetch('/api/reset-campeonato', {
-        method: 'DELETE',
-        headers: { 'Content-Type': 'application/json' }
-      });
-
-      if (!response.ok) throw new Error('Erro ao resetar o campeonato.');
-
-      alert('🏁 Campeonato resetado com sucesso!');
-
-      // Atualiza o front-end, limpando os grids se existirem
-      document.querySelector('#athleteGrid')?.innerHTML = '';
-      document.querySelector('#chaveamentoGrid')?.innerHTML = '';
-    } catch (error) {
-      console.error(error);
-      alert('Erro ao tentar resetar o campeonato.');
-    }
-  });
-</script>
-
-</main>
-
-<script>
-async function carregarRanking() {
-  try {
-    const res = await fetch("http://localhost/JRB/backend/src/ranking_list.php");
-    const rank = await res.json();
-    const tb = document.querySelector("#rankingTable tbody");
-
-    if (!rank.length) {
-      tb.innerHTML = `<tr><td colspan="5" class="muted">Sem dados</td></tr>`;
-      return;
-    }
-
-    tb.innerHTML = rank.map(r => `
-      <tr>
-        <td>${r.team_name}</td>
-        <td><span class="badge gold">${r.gold}</span></td>
-        <td><span class="badge silver">${r.silver}</span></td>
-        <td><span class="badge bronze">${r.bronze}</span></td>
-        <td><strong>${r.points}</strong></td>
-      </tr>
-    `).join("");
-  } catch (err) {
-    console.error("Erro ao carregar ranking:", err);
-  }
-}
-
-async function apiDelete(path) {
-  const res = await fetch("http://localhost:4000/api" + path, { method: "DELETE" });
-  return res.json();
-}
-
-document.getElementById("resetBtn").addEventListener("click", async () => {
-  if (!confirm("Tem certeza que deseja resetar o campeonato? Isso não pode ser desfeito.")) return;
-  const res = await apiDelete("/admin/reset");
-  if (res.success) {
-    alert("Campeonato resetado com sucesso!");
-    location.reload();
-  } else {
-    alert("Erro ao resetar: " + (res.error || "desconhecido"));
-  }
-});
-
-document.addEventListener("DOMContentLoaded", carregarRanking);
 </script>
 </body>
 </html>

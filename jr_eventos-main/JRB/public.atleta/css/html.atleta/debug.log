@@ -1,0 +1,38 @@
+=== ACESSADO: 2025-10-29 20:00:36 ===
+POST: []
+=== ACESSADO: 2025-10-29 20:02:24 ===
+POST: []
+=== ACESSADO: 2025-10-29 20:05:57 ===
+POST: {"action":"create_preference","full_name":"vinicius Santana","email":"santanavinicius0714@gmail.com","amount":"120.00","athlete_id":"temp_1761764757563"}
+Tentando criar preferência...
+HTTP Code: 403
+Resposta: {"blocked_by":"PolicyAgent","status":403,"message":"At least one policy returned UNAUTHORIZED.","code":"PA_UNAUTHORIZED_RESULT_FROM_POLICIES"}
+
+Erro: 
+=== FIM ===
+
+=== ACESSADO: 2025-10-29 20:20:05 ===
+POST: {"action":"create_preference","full_name":"vinicius Santana","email":"santanavinicius0714@gmail.com","amount":"120.00","athlete_id":"temp_1761765605445"}
+Tentando criar preferência...
+HTTP Code: 403
+Resposta: {"status":403,"blocked_by":"PolicyAgent","code":"PA_UNAUTHORIZED_RESULT_FROM_POLICIES","message":"At least one policy returned UNAUTHORIZED."}
+
+Erro: 
+=== FIM ===
+
+=== ACESSADO: 2025-10-29 20:24:59 ===
+POST: {"action":"create_preference","full_name":"vinicius Santana","email":"santanavinicius0714@gmail.com","amount":"120.00","athlete_id":"temp_1761765899685"}
+Tentando criar preferência...
+HTTP Code: 400
+Resposta: {"message":"auto_return invalid. back_url.success must be defined","error":"invalid_auto_return","status":400,"cause":null}
+Erro: 
+=== FIM ===
+
+=== ACESSADO: 2025-10-29 20:29:09 ===
+POST: {"action":"create_preference","full_name":"vinicius Santana","email":"santanavinicius0714@gmail.com","amount":"120.00","athlete_id":"temp_1761766149670"}
+Tentando criar preferência...
+HTTP Code: 400
+Resposta: {"message":"auto_return invalid. back_url.success must be defined","error":"invalid_auto_return","status":400,"cause":null}
+Erro: 
+=== FIM ===
+

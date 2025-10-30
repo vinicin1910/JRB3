@@ -1,39 +1,32 @@
-// brackets-frontend.js
 document.addEventListener("DOMContentLoaded", async () => {
-    try {
-        const data = await apiGet("brackets");
-        const container = document.getElementById("bracketsContainer");
+  const data = await apiGet("/public/brackets");
+  const container = document.getElementById("bracketsContainer");
 
-        if (!data.length) {
-            container.innerHTML = `
-                <div class="card">
-                    <h3>Chaveamento indisponível</h3>
-                    <p>O chaveamento será publicado <strong>1 dia antes do início do campeonato</strong>, após o prazo final para trocas de categoria.</p>
-                </div>
-            `;
-            return;
-        }
+  if (!data.length) {
+    container.innerHTML = `
+      <div class="card">
+        <h3>Chaveamento indisponível</h3>
+        <p>O chaveamento será publicado <strong>1 dia antes do início do campeonato</strong>, após o prazo final para trocas de categoria.</p>
+      </div>
+    `;
+    return;
+  }
 
-        container.innerHTML = data.map(b => {
-            const fights = b.fights.map(f => `
-                <div class="fight">
-                    <div><strong>Round ${f.round}</strong> — Luta ${f.position}</div>
-                    <div>A: ${f.a_entry_id ?? 'TBD'}</div>
-                    <div>B: ${f.b_entry_id ?? 'TBD'}</div>
-                    <div class="muted">Vencedor: ${f.winner_entry_id ?? '—'}</div>
-                </div>
-            `).join("");
+  container.innerHTML = data.map(b => {
+    const fights = b.fights.map(f => `
+      <div class="fight">
+        <div><strong>Round ${f.round}</strong> — Luta ${f.position}</div>
+        <div>A: ${f.a_entry_id ?? 'TBD'}</div>
+        <div>B: ${f.b_entry_id ?? 'TBD'}</div>
+        <div class="muted">Vencedor: ${f.winner_entry_id ?? '—'}</div>
+      </div>
+    `).join("");
 
-            return `
-                <div class="card">
-                    <h3>${b.category_key}</h3>
-                    ${fights}
-                </div>
-            `;
-        }).join("");
-    } catch (error) {
-        console.error('Erro ao carregar chaveamento:', error);
-        const container = document.getElementById("bracketsContainer");
-        container.innerHTML = `<div class="card"><p class="muted">Erro ao carregar chaveamento</p></div>`;
-    }
+    return `
+      <div class="card">
+        <h3>${b.category_key}</h3>
+        ${fights}
+      </div>
+    `;
+  }).join("");
 });

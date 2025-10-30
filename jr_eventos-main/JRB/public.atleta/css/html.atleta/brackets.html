@@ -211,16 +211,9 @@ header nav a:hover {
 </main>
 
 <script>
-// ✅ CORRIGIDO: Caminho correto para PHP
 async function fetchBracket() {
-  try {
-    const res = await fetch('public_brackets.json'); // Ou 'brackets_list.php'
-    if (!res.ok) throw new Error('Erro ao carregar chaveamento');
-    return await res.json();
-  } catch (error) {
-    console.error('Erro:', error);
-    return {}; // Retorna objeto vazio em caso de erro
-  }
+  const res = await fetch('../../../admin,og/html/save_brackets.php');
+  return await res.json();
 }
 
 function getRoundName(roundIndex, totalRounds){
@@ -234,15 +227,7 @@ function getRoundName(roundIndex, totalRounds){
 
 function renderBracket(state){
   const container = document.getElementById('brackets');
-  
-  // Verifica se há dados
-  if (!state || Object.keys(state).length === 0) {
-    container.innerHTML = '<div style="text-align: center; padding: 2rem; color: #666;">Chaveamento ainda não gerado</div>';
-    return;
-  }
-  
   container.innerHTML = '';
-  
   Object.keys(state).forEach(catKey=>{
     const rounds = state[catKey];
     const catDiv = document.createElement('div');
@@ -284,12 +269,8 @@ function renderBracket(state){
 }
 
 async function loadBracket() {
-  try {
-    const state = await fetchBracket();
-    renderBracket(state);
-  } catch (error) {
-    console.error('Erro ao carregar chaveamento:', error);
-  }
+  const state = await fetchBracket();
+  renderBracket(state);
 }
 
 // Atualização automática a cada 5 segundos

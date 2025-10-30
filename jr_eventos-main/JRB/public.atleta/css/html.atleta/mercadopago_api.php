@@ -22,7 +22,7 @@ $preference_data = array(
             'title' => 'Inscrição Jiu-Jitsu',
             'quantity' => 1,
             'currency_id' => 'BRL',
-            'unit_price' => 60.00
+            'unit_price' => 120.00
         )
     ),
     'back_urls' => array(

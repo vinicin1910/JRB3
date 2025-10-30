@@ -125,7 +125,7 @@
       <!-- Seção de pagamento (inicialmente oculta) -->
       <div id="paymentSection" class="payment-section hidden">
         <h3 style="color: var(--vermelho); margin-bottom: 1rem;">Pagamento da Inscrição</h3>
-        <div class="price-display">R$ 120,00</div>
+        <div class="price-display">R$ 60,00</div>
         <p class="muted" style="text-align: center;">Taxa de inscrição para a competição</p>
         
         <button type="button" id="payButton" class="mp-button" disabled>Carregando pagamento...</button>
@@ -203,7 +203,7 @@
   let currentPreferenceId = null;
 
   // Inicialização do Mercado Pago
-  const mp = new MercadoPago('APP_USR-1fbdc1df-2431-4646-b454-b4ce0b882843', {
+  const mp = new MercadoPago('APP_USR-7511893264326679-102914-df0f38e3412ee8c9b156e2483f1543fe-2954696463', {
     locale: 'pt-BR'
   });
 
@@ -256,7 +256,7 @@
           action: 'create_preference',
           full_name: formData.get('full_name'),
           email: formData.get('email'),
-          amount: '60.00',
+          amount: '120.00',
           athlete_id: 'temp_' + Date.now()
         })
       });
